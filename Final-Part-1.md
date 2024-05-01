@@ -143,18 +143,65 @@
 - SCP the key into the jumpbox (before that, set its permissions so it can actually be scp'd)
 
 ```icacls "C:\Users\markh\Downloads\markdrivepairpem.pem" /reset```
+
 ```icacls "C:\Users\markh\Downloads\markdrivepairpem.pem" /grant:r "username:(R)"```
+
 ```icacls "C:\Users\markh\Downloads\markdrivepairpem.pem" /inheritance:r```
+
 ```scp -i .\markdrivepairpem.pem .\markdrivepairpem.pem ubuntu@18.211.111.20:/home/ubuntu```
+
 
 - SSH into the jumpbox with the Elastic IP
 
 ![image](https://github.com/markheadley87/SYS-360-01/assets/71234063/8b98990b-41e5-42d5-a189-275deefbbed1)
 
-- Change the .pem files permissions in the jumpbox chmod 400 markdrivepairpem.pem
+- Change the .pem files permissions in the jumpbox 
 
-- SSH into the webserver:
-```ssh -i markdrivepairpem.pem ubuntu@10.10.10.25
+```chmod 400 markdrivepairpem.pem```
+
+- SSH into the mysql/webserver:
+
+```ssh -i markdrivepairpem.pem ubuntu@10.10.10.25 or 10.10.15.60``
+
+### Install MySQL
+
+```sudo apt install mysql-server```
+
+```sudo mysql```
+
+```ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'root';```
+
+```exit```
+
+```sudo mysql_secure_installation``` (Making sure to answer no to the first option, and yes to the rest)
+
+```mysql -u root -p```
+
+### MySQL setup
+
+```CREATE DATABASE wordpress_db;```
+
+```CREATE USER 'wp_user'@'10.10.10.25' IDENTIFIED BY 'password';```
+
+```GRANT ALL ON wordpress_db.* TO 'wp_user'@'10.10.10.25';```
+
+```FLUSH PRIVILEGES;```
+
+```exit```
+
+- Now we need to give MySQL an address to listen for connections from:
+
+- Navigate to the MySQL cnf file:
+
+```nano /etc/mysql/mysql.conf.d/mysqld.cnf```
+
+- Find the bind-address line, and change it to the webserver's IP
+
+- Save and reboot MySQL
+
+### Apache Install
+
+
 
 
 
