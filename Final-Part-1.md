@@ -125,7 +125,45 @@
 
 ### Update the Private RT
 
-- 
+![image](https://github.com/markheadley87/SYS-360-01/assets/71234063/bccaaa79-b225-48a2-ad1f-db09d83634ea)
+
+
+![image](https://github.com/markheadley87/SYS-360-01/assets/71234063/9a3fc70a-7b95-429f-928f-aaa07c849638)
+
+### Lamp Stack
+
+- Head back to EC2 console, and associate Elastic IPs with WS and JB
+
+![image](https://github.com/markheadley87/SYS-360-01/assets/71234063/401c7dc2-fa6a-4864-850e-f1a9e8c19fbc)
+
+- It would be in that menu if I hadn't already done it
+
+### SSH
+
+- SCP the key into the jumpbox (before that, set its permissions so it can actually be scp'd)
+
+```icacls "C:\Users\markh\Downloads\markdrivepairpem.pem" /reset```
+```icacls "C:\Users\markh\Downloads\markdrivepairpem.pem" /grant:r "username:(R)"```
+```icacls "C:\Users\markh\Downloads\markdrivepairpem.pem" /inheritance:r```
+```scp -i .\markdrivepairpem.pem .\markdrivepairpem.pem ubuntu@18.211.111.20:/home/ubuntu```
+
+- SSH into the jumpbox with the Elastic IP
+
+![image](https://github.com/markheadley87/SYS-360-01/assets/71234063/8b98990b-41e5-42d5-a189-275deefbbed1)
+
+- Change the .pem files permissions in the jumpbox chmod 400 markdrivepairpem.pem
+
+- SSH into the webserver:
+```ssh -i markdrivepairpem.pem ubuntu@10.10.10.25
+
+
+
+
+
+
+
+
+
 
 
 
