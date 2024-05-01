@@ -201,13 +201,53 @@
 
 ### Apache Install
 
+```sudo apt install apache2``` (If this doesn't work, run ```sudo apt update```)
 
+```sudo enable apache2```
 
+- Browse to the WebServer to verify apache is working, making sure you're navigating to it in HTTP mode.
 
+### PHP
 
+- Install the PHP packages
 
+```sudo apt install php libapache2-mod-php php-mysql```
 
+```php -v```
 
+### Wordpress Install
+
+- Make sure you're on the webserver, run these commands:
+
+```cd /tmp && wget https://wordpress.org/latest.tar.gz``` (Downloads the wordpress zip)
+
+```tar -xvf latest.tar.gz``` (Extracts the wordpress libraries)
+
+```sudo cp -R wordpress /var/www/html/``` (This copies the wordpress directories into the apache HTML directory)
+
+```sudo chown -R www-data:www-data /var/www/html/wordpress/```
+
+```sudo mkdir /var/www/html/wordpress/wp-content/uploads```
+
+### Wordpress configuration
+
+- Browse to the webserver's wordpress IP: http://http://50.19.126.207/wordpress/
+
+- It should have a language selection box, select English and press continue
+
+- Fill it out using the information above when we were setting the MySQL db:
+
+- DB Name: ```wordpress_db```
+
+- Password: ```password```
+
+- Host: ```10.10.15.60```
+
+- Finish the setup
+
+- Login
+
+- Login with everything that we've set
 
 
 
