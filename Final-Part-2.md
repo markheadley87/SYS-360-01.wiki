@@ -56,6 +56,25 @@
 
 - Open the JSON file and analyze them. 
 
+### Example Analysis:
+
+```
+{"Records":[{"eventVersion":"1.09","userIdentity":{"type":"AWSService","invokedBy":"cloudtrail.amazonaws.com"},"eventTime":"2024-05-03T00:50:24Z","eventSource":"s3.amazonaws.com","eventName":"GetBucketAcl","awsRegion":"us-east-1","sourceIPAddress":"cloudtrail.amazonaws.com","userAgent":"cloudtrail.amazonaws.com","requestParameters":{"bucketName":"aws-cloudtrail-logs-385275335583-98a91020","Host":"aws-cloudtrail-logs-385275335583-98a91020.s3.us-east-1.amazonaws.com","acl":""},"responseElements":null,"additionalEventData":{"SignatureVersion":"SigV4","CipherSuite":"TLS_AES_128_GCM_SHA256","bytesTransferredIn":0,"AuthenticationMethod":"AuthHeader","x-amz-id-2":"26KElena7anBBIByukIM8aCMFtI56tRzadsyz5QPzCgnja3+RihzLE8ljvz01zbRmDnWUrFg6z0=","bytesTransferredOut":590},"requestID":"8C2D5NQRDV1SPGQM","eventID":"a82405ca-2333-4dc6-893f-f456a0ebb053","readOnly":true,"resources":[{"accountId":"385275335583","type":"AWS::S3::Bucket","ARN":"arn:aws:s3:::aws-cloudtrail-logs-385275335583-98a91020"}],"eventType":"AwsApiCall","managementEvent":true,"recipientAccountId":"385275335583","sharedEventID":"213522bf-6dbc-4c7c-bef9-08870845e9a2","eventCategory":"Management"},{"eventVersion":"1.08","userIdentity":{"type":"AssumedRole","principalId":"AROAVTNBTCOPWEOD6AITQ:resource","arn":"arn:aws:sts::385275335583:assumed-role/vocareum/resource","accountId":"385275335583","accessKeyId":"ASIAVTNBTCOP2WUPJPWS","sessionContext":{"sessionIssuer":
+```
+- This log entry shows that CloudTrail itself made an API call to get the ACL of an S3 bucket in the us.east.1 region. 
+- This is from these 3 points: 
+
+```
+{"type":"AWSService","invokedBy":"cloudtrail.amazonaws.com"}
+```
+```
+"eventName":"GetBucketAcl"
+```
+```
+"awsRegion":"us-east-1"
+```
+
+
 ### Deliverables:
 
 [WebApp](http://50.19.126.207/wordpress/)
